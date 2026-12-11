@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: minibank-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - gateway-blue
+      - gateway-green
+    networks:
+      - default
+
+  gateway-blue:
+    image: minibank-gateway:latest
+    container_name: minibank-gateway-blue
+    environment:
+      SPRING_CLOUD_GATEWAY_ROUTES_0_ID: user-service
+      SPRING_CLOUD_GATEWAY_ROUTES_0_URI: http://user-service:8082
+      SPRING_CLOUD_GATEWAY_ROUTES_0_PREDICATES_0: Path=/users/**
+      SPRING_CLOUD_GATEWAY_ROUTES_1_ID: account-service
+      SPRING_CLOUD_GATEWAY_ROUTES_1_URI: http://account-service:8083
+      SPRING_CLOUD_GATEWAY_ROUTES_1_PREDICATES_0: Path=/accounts/**
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/minibank
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/minibank/protocol/openid-connect/certs
+    networks:
+      - default
+
+  gateway-green:
+    image: minibank-gateway:latest
+    container_name: minibank-gateway-green
+    environment:
+      SPRING_CLOUD_GATEWAY_ROUTES_0_ID: user-service
+      SPRING_CLOUD_GATEWAY_ROUTES_0_URI: http://user-service:8082
+      SPRING_CLOUD_GATEWAY_ROUTES_0_PREDICATES_0: Path=/users/**
+      SPRING_CLOUD_GATEWAY_ROUTES_1_ID: account-service
+      SPRING_CLOUD_GATEWAY_ROUTES_1_URI: http://account-service:8083
+      SPRING_CLOUD_GATEWAY_ROUTES_1_PREDICATES_0: Path=/accounts/**
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/minibank
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/minibank/protocol/openid-connect/certs
+    networks:
+      - default
+
+  # Здесь могут быть postgres, keycloak, user-service, account-service.
+  # Но дублировать их не требуется, чтобы не загромождать.
+  # Они подтянутся из основного docker-compose.yml
+
+networks:
+  default:
+    external: true
+    name: minibank_default
