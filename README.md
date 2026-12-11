@@ -61,13 +61,13 @@ docker-compose -f docker-compose.prod.yml up -d
 
 ## Как это работает:
 
-- **Nginx по умолчанию направляет трафик на gateway-blue.
-- **Новая версия разворачивается на gateway-green.
-- **Скрипт меняет nginx.conf и перезагружает Nginx.
-- **Трафик идёт на gateway-green. При проблемах — скрипт возвращает всё на blue.
+- **Nginx по умолчанию направляет трафик на gateway-blue.**
+- **Новая версия разворачивается на gateway-green.**
+- **Скрипт меняет nginx.conf и перезагружает Nginx.**
+- **Трафик идёт на gateway-green. При проблемах — скрипт возвращает всё на blue.**
 
 ## Тестирование
 
-- **JUnit 5 + Mockito: Unit-тесты для UserService и AccountService.
-- **GitHub Actions: автоматический запуск тестов при каждом пуше.
-- **Postman: проверка всех эндпоинтов (коллекция в папке postman/).
+- **JUnit 5 + Mockito: Unit-тесты для UserService и AccountService.**
+- **GitHub Actions: автоматический запуск тестов при каждом пуше.**
+- **Postman: проверка всех эндпоинтов (коллекция в папке postman/).**
