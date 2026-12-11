@@ -59,14 +59,14 @@ docker-compose -f docker-compose.prod.yml up -d
 Скрипт `deploy-blue-green.sh` переключает трафик между двумя версиями Gateway:
 `./deploy-blue-green.sh`
 
-##Как это работает:
+## Как это работает:
 
 - **Nginx по умолчанию направляет трафик на gateway-blue.
 - **Новая версия разворачивается на gateway-green.
 - **Скрипт меняет nginx.conf и перезагружает Nginx.
 - **Трафик идёт на gateway-green. При проблемах — скрипт возвращает всё на blue.
 
-##Тестирование
+## Тестирование
 
 - **JUnit 5 + Mockito: Unit-тесты для UserService и AccountService.
 - **GitHub Actions: автоматический запуск тестов при каждом пуше.
