@@ -57,7 +57,7 @@ docker-compose -f docker-compose.prod.yml up -d
 ## 🔄 Blue-Green Deployment
 
 Скрипт `deploy-blue-green.sh` переключает трафик между двумя версиями Gateway:
-./deploy-blue-green.sh
+`./deploy-blue-green.sh`
 
 ##Как это работает:
 
